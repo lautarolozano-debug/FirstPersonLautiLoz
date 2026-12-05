@@ -21,6 +21,10 @@ namespace StarterAssets
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
 
+		[Header("Shooting Settings")]
+		public GameObject projectilePrefab;
+
+
 #if ENABLE_INPUT_SYSTEM
 		public void OnMove(InputValue value)
 		{
@@ -45,10 +49,30 @@ namespace StarterAssets
 		{
 			SprintInput(value.isPressed);
 		}
+
+        public void OnShoot(InputValue value)
+        {
+			Debug.Log("Shoot action triggered");
+			Shoot();
+		
+		}
+
+		
+
+
+
 #endif
+		private void Shoot()
+		{
+
+			Debug.Log("REAL SHOOTING LOGIC GOES HERE");
 
 
-		public void MoveInput(Vector2 newMoveDirection)
+			Instantiate(projectilePrefab, transform.position, transform.rotation);
+
+		}
+
+        public void MoveInput(Vector2 newMoveDirection)
 		{
 			move = newMoveDirection;
 		} 
