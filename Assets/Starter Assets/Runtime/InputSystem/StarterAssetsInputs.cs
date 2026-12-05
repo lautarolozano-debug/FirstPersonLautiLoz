@@ -23,7 +23,8 @@ namespace StarterAssets
 
 		[Header("Shooting Settings")]
 		public GameObject projectilePrefab;
-
+		public Transform projectileSpawnPoint;
+		public float projectileForce = 20f;
 
 #if ENABLE_INPUT_SYSTEM
 		public void OnMove(InputValue value)
@@ -67,10 +68,13 @@ namespace StarterAssets
 
 			Debug.Log("REAL SHOOTING LOGIC GOES HERE");
 
+			GameObject newProjectile = Instantiate(projectilePrefab, projectileSpawnPoint.position, transform.rotation);
 
-			Instantiate(projectilePrefab, transform.position, transform.rotation);
+			newProjectile.GetComponent<Rigidbody>().AddForce(projectileSpawnPoint.up * projectileForce, ForceMode.Impulse);
 
-		}
+			Destroy(newProjectile, 5f);
+
+        }
 
         public void MoveInput(Vector2 newMoveDirection)
 		{
