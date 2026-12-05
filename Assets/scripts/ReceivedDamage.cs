@@ -27,14 +27,17 @@ public class ReceivedDamage : MonoBehaviour
 
             Destroy(collision.gameObject);
 
-            Destroy(gameObject);
+           
 
-            health -= 10;
+            health -= 25
+                ;
             Debug.Log("Current Health: " + health);
 
             if (health <= 0)
             {
                 Debug.Log("Player is dead!");
+                Destroy(gameObject);
+            
             }
 
 
