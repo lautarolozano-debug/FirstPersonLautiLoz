@@ -3,6 +3,10 @@ using UnityEngine;
 public class ReceivedDamage : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    public int health = 100;
+    
+    
     void Start()
     {
         
@@ -24,6 +28,14 @@ public class ReceivedDamage : MonoBehaviour
             Destroy(collision.gameObject);
 
             Destroy(gameObject);
+
+            health -= 10;
+            Debug.Log("Current Health: " + health);
+
+            if (health <= 0)
+            {
+                Debug.Log("Player is dead!");
+            }
 
 
         }
